@@ -1,0 +1,424 @@
+{
+  "COUNTRY_INFO": {
+    "中国": {
+      "en_name": "cn",
+      "cn_name": "中国",
+      "store_front": "143465-19,29",
+      "language": "zh-Hans-CN"
+    },
+    "巴西": {
+      "en_name": "br",
+      "cn_name": "巴西",
+      "store_front": "143503-15,29",
+      "language": "pt-BR"
+    },
+    "玻利维亚": {
+      "en_name": "bo",
+      "cn_name": "玻利维亚",
+      "store_front": "143556-28,29",
+      "language": "es-MX"
+    },
+    "哥斯达黎加": {
+      "en_name": "cr",
+      "cn_name": "哥斯达黎加",
+      "store_front": "143495-28,29",
+      "language": "es-MX"
+    },
+    "多米尼加共和国": {
+      "en_name": "do",
+      "cn_name": "多米尼加共和国",
+      "store_front": "143508-28,29",
+      "language": "es-MX"
+    },
+    "萨尔瓦多": {
+      "en_name": "sv",
+      "cn_name": "萨尔瓦多",
+      "store_front": "143506-28,29",
+      "language": "es-MX"
+    },
+    "危地马拉": {
+      "en_name": "gt",
+      "cn_name": "危地马拉",
+      "store_front": "143504-28,29",
+      "language": "es-MX"
+    },
+    "洪都拉斯": {
+      "en_name": "hn",
+      "cn_name": "洪都拉斯",
+      "store_front": "143510-28,29",
+      "language": "es-MX"
+    },
+    "巴拿马": {
+      "en_name": "pa",
+      "cn_name": "巴拿马",
+      "store_front": "143485-28,29",
+      "language": "es-MX"
+    },
+    "巴拉圭": {
+      "en_name": "py",
+      "cn_name": "巴拉圭",
+      "store_front": "143513-28,29",
+      "language": "es-MX"
+    },
+    "俄罗斯": {
+      "en_name": "ru",
+      "cn_name": "俄罗斯",
+      "store_front": "143469-16,29",
+      "language": "ru-RU"
+    },
+    "秘鲁": {
+      "en_name": "pe",
+      "cn_name": "秘鲁",
+      "store_front": "143507-28,29",
+      "language": "en-GB"
+    },
+    "阿塞拜疆": {
+      "en_name": "az",
+      "cn_name": "阿塞拜疆",
+      "store_front": "143568-2,29",
+      "language": "en-GB"
+    },
+    "泰国": {
+      "en_name": "th",
+      "cn_name": "泰国",
+      "store_front": "143475-2,29",
+      "language": "th-TH"
+    },
+    "荷兰": {
+      "en_name": "nl",
+      "cn_name": "荷兰",
+      "store_front": "143452-10,29",
+      "language": "nl-NL"
+    },
+    "西班牙": {
+      "en_name": "es",
+      "cn_name": "西班牙",
+      "store_front": "143454-8,29",
+      "language": "es-ES"
+    },
+    "芬兰": {
+      "en_name": "fi",
+      "cn_name": "芬兰",
+      "store_front": "143447-2,29",
+      "language": "fi-FI"
+    },
+    "比利时": {
+      "en_name": "be",
+      "cn_name": "比利时",
+      "store_front": "143446-2,29",
+      "language": "nl-NL"
+    },
+    "印度尼西亚": {
+      "en_name": "id",
+      "cn_name": "印度尼西亚",
+      "store_front": "143476-2,29",
+      "language": "id-ID"
+    },
+    "台湾": {
+      "en_name": "tw",
+      "cn_name": "台湾",
+      "store_front": "143470,29",
+      "language": "zh-Hant-TW"
+    },
+    "沙特阿拉伯": {
+      "en_name": "sa",
+      "cn_name": "沙特阿拉伯",
+      "store_front": "143479-2,29",
+      "language": "ar"
+    },
+    "黎巴嫩": {
+      "en_name": "lb",
+      "cn_name": "黎巴嫩",
+      "store_front": "143497-2,29",
+      "language": "en-GB"
+    },
+    "罗马尼亚": {
+      "en_name": "ro",
+      "cn_name": "罗马尼亚",
+      "store_front": "143487-2,29",
+      "language": "ro-RO"
+    },
+    "英国": {
+      "en_name": "gb",
+      "cn_name": "英国",
+      "store_front": "143444,29",
+      "language": "en-GB"
+    },
+    "日本": {
+      "en_name": "jp",
+      "cn_name": "日本",
+      "store_front": "143462-9,29",
+      "language": "ja-JP"
+    },
+    "厄瓜多尔": {
+      "en_name": "ec",
+      "cn_name": "厄瓜多尔",
+      "store_front": "143509-28,29",
+      "language": "en-GB"
+    },
+    "南非": {
+      "en_name": "za",
+      "cn_name": "南非",
+      "store_front": "143472-2,29",
+      "language": "en-GB"
+    },
+    "挪威": {
+      "en_name": "no",
+      "cn_name": "挪威",
+      "store_front": "143457-2,29",
+      "language": "no"
+    },
+    "乌克兰": {
+      "en_name": "ua",
+      "cn_name": "乌克兰",
+      "store_front": "143492-2,29",
+      "language": "uk-UA"
+    },
+    "新加坡": {
+      "en_name": "sg",
+      "cn_name": "新加坡",
+      "store_front": "143464-19,29",
+      "language": "zh-Hans-CN"
+    },
+    "德国": {
+      "en_name": "de",
+      "cn_name": "德国",
+      "store_front": "143443-4,29",
+      "language": "de-DE"
+    },
+    "瑞典": {
+      "en_name": "se",
+      "cn_name": "瑞典",
+      "store_front": "143456-17,29",
+      "language": "sv-SE"
+    },
+    "旬牙利": {
+      "en_name": "hu",
+      "cn_name": "旬牙利",
+      "store_front": "143482-2,29",
+      "language": "hu-HU "
+    },
+    "法国": {
+      "en_name": "fr",
+      "cn_name": "法国",
+      "store_front": "143442-3,29",
+      "language": "fr-FR"
+    },
+    "菲律宾": {
+      "en_name": "ph",
+      "cn_name": "菲律宾",
+      "store_front": "143474-2,29",
+      "language": "en-GB"
+    },
+    "柬埔寨": {
+      "en_name": "kh",
+      "cn_name": "柬埔寨",
+      "store_front": "143579-2,29",
+      "language": "en-GB"
+    },
+    "阿曼": {
+      "en_name": "om",
+      "cn_name": "阿曼",
+      "store_front": "143562-2,29",
+      "language": "ar"
+    },
+    "哥伦比亚": {
+      "en_name": "co",
+      "cn_name": "哥伦比亚",
+      "store_front": "143501-28,29",
+      "language": "en-GB"
+    },
+    "韩国": {
+      "en_name": "kr",
+      "cn_name": "韩国",
+      "store_front": "143466-13,29",
+      "language": "ko-KR"
+    },
+    "阿根廷": {
+      "en_name": "ar",
+      "cn_name": "阿根廷",
+      "store_front": "143505-28,29",
+      "language": "en-GB"
+    },
+    "卡塔尔": {
+      "en_name": "qa",
+      "cn_name": "卡塔尔",
+      "store_front": "143498-2,29",
+      "language": "ar"
+    },
+    "墨西哥": {
+      "en_name": "mx",
+      "cn_name": "墨西哥",
+      "store_front": "143468-28,29",
+      "language": "es-MX"
+    },
+    "希腊": {
+      "en_name": "gr",
+      "cn_name": "希腊",
+      "store_front": "143448-2,29",
+      "language": "el-GR"
+    },
+    "以色列": {
+      "en_name": "il",
+      "cn_name": "以色列",
+      "store_front": "143491-2,29",
+      "language": "he"
+    },
+    "约旦": {
+      "en_name": "jo",
+      "cn_name": "约旦",
+      "store_front": "143528-2,29",
+      "language": "ar"
+    },
+    "澳大利亚": {
+      "en_name": "au",
+      "cn_name": "澳大利亚",
+      "store_front": "143460,29",
+      "language": "en-AU"
+    },
+    "加拿大": {
+      "en_name": "ca",
+      "cn_name": "加拿大",
+      "store_front": "143455-6,29",
+      "language": "en-CA"
+    },
+    "巴基斯坦": {
+      "en_name": "pk",
+      "cn_name": "巴基斯坦",
+      "store_front": "143477-2,29",
+      "language": "en-GB"
+    },
+    "波兰": {
+      "en_name": "pl",
+      "cn_name": "波兰",
+      "store_front": "143478-2,29",
+      "language": "pl-PL"
+    },
+    "印度": {
+      "en_name": "in",
+      "cn_name": "印度",
+      "store_front": "143467-2,29",
+      "language": "hi-IN"
+    },
+    "智利": {
+      "en_name": "cl",
+      "cn_name": "智利",
+      "store_front": "143483-28,29",
+      "language": "en-GB"
+    },
+    "美国": {
+      "en_name": "us",
+      "cn_name": "美国",
+      "store_front": "143441-1,29",
+      "language": "en-US"
+    },
+    "香港": {
+      "en_name": "hk",
+      "cn_name": "香港",
+      "store_front": "143463,29",
+      "language": "zh-Hant-HK"
+    },
+    "澳门": {
+      "en_name": "mo",
+      "cn_name": "澳门",
+      "store_front": "143515,29",
+      "language": "zh-Hant-TW"
+    },
+    "马来西亚": {
+      "en_name": "my",
+      "cn_name": "马来西亚",
+      "store_front": "143473-2,29",
+      "language": "ms-MY"
+    },
+    "埃及": {
+      "en_name": "eg",
+      "cn_name": "埃及",
+      "store_front": "143516-2,29",
+      "language": "en-GB"
+    },
+    "丹麦": {
+      "en_name": "dk",
+      "cn_name": "丹麦",
+      "store_front": "143458-2,29",
+      "language": "da"
+    },
+    "瑞士": {
+      "en_name": "ch",
+      "cn_name": "瑞士",
+      "store_front": "143459-57,29",
+      "language": "en-GB"
+    },
+    "意大利": {
+      "en_name": "it",
+      "cn_name": "意大利",
+      "store_front": "143450-7,29",
+      "language": "it-IT"
+    },
+    "越南": {
+      "en_name": "vn",
+      "cn_name": "越南",
+      "store_front": "143471-2,29",
+      "language": "vi-VN"
+    },
+    "阿联酋": {
+      "en_name": "ae",
+      "cn_name": "阿联酋",
+      "store_front": "143481-2,29",
+      "language": "ar"
+    },
+    "奥地利": {
+      "en_name": "at",
+      "cn_name": "奥地利",
+      "store_front": "143445-4,29",
+      "language": "en-GB"
+    },
+    "葡萄牙": {
+      "en_name": "pt",
+      "cn_name": "葡萄牙",
+      "store_front": "143453-24,29",
+      "language": "pt-PT"
+    },
+    "捷克共和国": {
+      "en_name": "cz",
+      "cn_name": "捷克共和国",
+      "store_front": "143489-2,29",
+      "language": "cs-CZ"
+    },
+    "哈萨克斯坦": {
+      "en_name": "kz",
+      "cn_name": "哈萨克斯坦",
+      "store_front": "143517-2,29",
+      "language": "en-GB"
+    },
+    "科威特": {
+      "en_name": "kw",
+      "cn_name": "科威特",
+      "store_front": "143493-2,29",
+      "language": "ar"
+    },
+    "克罗地亚": {
+      "en_name": "hr",
+      "cn_name": "克罗地亚",
+      "store_front": "143494-2,29",
+      "language": "hr"
+    },
+    "阿尔巴尼亚": {
+      "en_name": "al",
+      "cn_name": "阿尔巴尼亚",
+      "store_front": "143575-2,29",
+      "language": "en-GB"
+    },
+    "爱尔兰": {
+      "en_name": "ie",
+      "cn_name": "爱尔兰",
+      "store_front": "143449-2,29",
+      "language": "en-GB"
+    },
+    "新西兰": {
+      "en_name": "nz",
+      "cn_name": "新西兰",
+      "store_front": "143461-27,29",
+      "language": "en-AU"
+    }
+  }
+}
