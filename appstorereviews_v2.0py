@@ -1,5 +1,6 @@
 """
-App Store Reviews Crawler - App Store 评论采集脚本
+App Store Reviews Crawler + Rating Summary
+App Store 评论采集 + 评分汇总脚本
 """
 
 import os
@@ -18,14 +19,7 @@ import xlsxwriter
 # ============================================================
 # 内置配置
 # ============================================================
-# 若有config.json 文件
-# BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-# CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
-#
-# with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-#     COUNTRY_INFO = json.load(f).get("COUNTRY_INFO", {})
 
-# 若无config.json 文件
 COUNTRY_INFO = {
     "美国":   {"en_name": "us", "store_front": "143441-1,29",   "language": "en-US"},
     "台湾":   {"en_name": "tw", "store_front": "143470,29",     "language": "zh-Hant-TW"},
@@ -39,7 +33,6 @@ COUNTRY_INFO = {
     "俄罗斯":  {"en_name": "ru", "store_front": "143469-16,29",  "language": "ru-RU"},
     "乌克兰":  {"en_name": "ua", "store_front": "143492-2,29",   "language": "uk-UA"},
 }
-
 
 # ============================================================
 # 工具函数
@@ -64,9 +57,10 @@ def sanitize_filename(filename: str) -> str:
 # ============================================================
 
 class AppStoreSpider:
-    """App Store 评论采集器（纯内存，无数据库，无外部配置）"""
+    """App Store 评论采集器 + 评分汇总"""
 
     REVIEW_API = "https://itunes.apple.com/WebObjects/MZStore.woa/wa/userReviewsRow"
+    LOOKUP_API = "https://itunes.apple.com/lookup"
 
     def __init__(self, batch_size=2, data_quantity=100, sort=4):
         self.batch_size = batch_size
@@ -104,7 +98,7 @@ class AppStoreSpider:
     async def _async_http_get(self, url, headers=None, params=None, verify_ssl=False):
         """异步HTTP GET请求（aiohttp）"""
         try:
-            ssl_ctx = False if not verify_ssl else None  # 修复：False=不验证
+            ssl_ctx = False if not verify_ssl else None
             async with aiohttp.ClientSession() as session:
                 async with session.get(
                     url, headers=headers, params=params, ssl=ssl_ctx
@@ -181,6 +175,71 @@ class AppStoreSpider:
 
         print(f"  [{country}] 应用信息获取失败 ({res.get('status')}: {res.get('message', 'unknown')})，使用默认名称")
         return "未知应用"
+
+    # ---------- 【新增】获取评分汇总 ----------
+
+    def get_rating_summary(self, app_id, REGIONS=None):
+        """
+        通过 iTunes Search API 获取各国评分汇总数据
+
+        Args:
+            app_id: 应用ID
+            REGIONS: 国家列表，如 ["美国", "日本"]
+
+        Returns:
+            list[dict]: 各国评分汇总
+        """
+        if REGIONS is None:
+            REGIONS = ["美国"]
+
+        summary_list = []
+        print(f"[INFO] 开始获取评分汇总 AppID={app_id}")
+
+        for country in REGIONS:
+            if country not in COUNTRY_INFO:
+                print(f"[WARN] 未知国家: {country}，跳过")
+                continue
+
+            en_name = COUNTRY_INFO[country]["en_name"]
+            url = f"{self.LOOKUP_API}?id={app_id}&country={en_name}"
+            headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Accept": "application/json",
+            }
+
+            print(f"  [{country}] 查询评分数据...")
+            res = self._http_get(url, headers=headers, verify_ssl=False)
+
+            if res.get("status") != 200:
+                print(f"  [{country}] 请求失败: {res.get('message', 'unknown')}")
+                continue
+
+            try:
+                data = json.loads(res.get("data", "{}"))
+            except json.JSONDecodeError:
+                print(f"  [{country}] JSON解析失败")
+                continue
+
+            results = data.get("results", [])
+            if not results:
+                print(f"  [{country}] 未找到应用数据")
+                continue
+
+            app_data = results[0]
+            summary = {
+                "appid": str(app_id),
+                "app_name": app_data.get("trackName", "未知应用"),
+                "country": country,
+                "average_user_rating": app_data.get("averageUserRating", "N/A"),
+                "user_rating_count": app_data.get("userRatingCount", "N/A"),
+                "average_user_rating_current": app_data.get("averageUserRatingForCurrentVersion", "N/A"),
+                "user_rating_count_current": app_data.get("userRatingCountForCurrentVersion", "N/A"),
+            }
+            summary_list.append(summary)
+            print(f"  [{country}] 评分: {summary['average_user_rating']}星 ({summary['user_rating_count']}人)")
+
+        print(f"[INFO] 评分汇总完成，共 {len(summary_list)} 个国家")
+        return summary_list
 
     # ---------- 获取评论 ----------
 
@@ -273,13 +332,13 @@ class AppStoreSpider:
 
     # ---------- 主入口 ----------
 
-    def run(self, app_id, countries=None, data_quantity=None, sort=None, batch_size=None):
+    def run(self, app_id, REGIONS=None, data_quantity=None, sort=None, batch_size=None):
         """
-        运行采集
+        运行评论采集
 
         Args:
             app_id: 应用ID
-            countries: 国家列表，如 ["中国", "美国"]
+            REGIONS: 国家列表，如 ["中国", "美国"]
             data_quantity: 每个国家采集条数
             sort: 1=最有帮助 2=最高评价 3=最低评价 4=最新发表
             batch_size: 并发数
@@ -287,8 +346,8 @@ class AppStoreSpider:
         Returns:
             list[dict]: 所有评论列表
         """
-        if countries is None:
-            countries = ["中国"]
+        if REGIONS is None:
+            REGIONS = ["美国"]
         if data_quantity is not None:
             self.data_quantity = data_quantity
         if sort is not None:
@@ -299,7 +358,7 @@ class AppStoreSpider:
         self.is_running = True
 
         task_list = []
-        for country in countries:
+        for country in REGIONS:
             if country not in COUNTRY_INFO:
                 print(f"[WARN] 未知国家: {country}，跳过")
                 continue
@@ -310,7 +369,7 @@ class AppStoreSpider:
             return []
 
         print(f"[INFO] 开始采集 AppID={app_id}")
-        print(f"       国家={countries}")
+        print(f"       国家={REGIONS}")
         print(f"       每国={self.data_quantity}条 | 排序={self.sort} | 并发={self.batch_size}")
 
         all_results = []
@@ -331,11 +390,14 @@ class AppStoreSpider:
 
 
 # ============================================================
-# Excel 导出（不变）
+# Excel 导出（增强版：支持评分汇总 Sheet）
 # ============================================================
 
-def export_to_excel(app_name, review_list, save_path="./output"):
-    """导出评论到Excel（按国家分Sheet）"""
+def export_to_excel(app_name, review_list, summary_list=None, save_path="./output"):
+    """
+    导出评论到Excel（按国家分Sheet）
+    【新增】如果传入 summary_list，会额外生成"评分汇总" Sheet
+    """
     os.makedirs(save_path, exist_ok=True)
 
     safe_name = sanitize_filename(app_name)
@@ -343,25 +405,46 @@ def export_to_excel(app_name, review_list, save_path="./output"):
     file_path = os.path.join(save_path, f"AppStore-{safe_name}_多国家评论_{timestamp}.xlsx")
 
     workbook = xlsxwriter.Workbook(file_path)
-    headers = ("APP ID", "应用名称", "国家", "发表时间", "作者", "评级", "标题", "内容", "开发者回复")
 
+    # ---------- 评分汇总 Sheet ----------
+    if summary_list:
+        ws_summary = workbook.add_worksheet("评分汇总")
+        summary_headers = (
+            "APP ID", "应用名称", "国家",
+            "平均评分(全版本)", "评分人数(全版本)",
+            "平均评分(当前版本)", "评分人数(当前版本)"
+        )
+        for col, h in enumerate(summary_headers):
+            ws_summary.write(0, col, h)
+
+        for row_idx, s in enumerate(summary_list, start=1):
+            ws_summary.write(row_idx, 0, s.get("appid", ""))
+            ws_summary.write(row_idx, 1, s.get("app_name", ""))
+            ws_summary.write(row_idx, 2, s.get("country", ""))
+            ws_summary.write(row_idx, 3, s.get("average_user_rating", ""))
+            ws_summary.write(row_idx, 4, s.get("user_rating_count", ""))
+            ws_summary.write(row_idx, 5, s.get("average_user_rating_current", ""))
+            ws_summary.write(row_idx, 6, s.get("user_rating_count_current", ""))
+
+    # ---------- 全部评论 Sheet ----------
+    review_headers = ("APP ID", "应用名称", "国家", "发表时间", "作者", "评级", "标题", "内容", "开发者回复")
     ws_all = workbook.add_worksheet("全部评论")
-    for col, h in enumerate(headers):
+    for col, h in enumerate(review_headers):
         ws_all.write(0, col, h)
 
     seen = set()
-    countries = []
+    REGIONS = []
     for r in review_list:
         c = r.get("country", "").strip().lower()
         if c not in seen:
             seen.add(c)
-            countries.append(r.get("country", ""))
+            REGIONS.append(r.get("country", ""))
 
     country_sheets = {}
     country_rows = {}
-    for country in countries:
+    for country in REGIONS:
         ws = workbook.add_worksheet(sanitize_filename(country))
-        for col, h in enumerate(headers):
+        for col, h in enumerate(review_headers):
             ws.write(0, col, h)
         country_sheets[country] = ws
         country_rows[country] = 1
@@ -402,9 +485,11 @@ def export_to_excel(app_name, review_list, save_path="./output"):
 
 if __name__ == "__main__":
     # ========== 配置区 ==========
-    APP_ID = "6741892043"                                           # 替换为实际AppID
-    COUNTRIES = ["泰国", "美国", "日本", "韩国", "法国", "德国"]         # 采集国家
-    DATA_QUANTITY = 300                                             # 每国采集条数
+    APP_ID = "6749132733"                                           # 台湾AppID
+    REGIONS = ["台湾"]                                             # 台湾
+    # APP_ID = "6741892043"                                           # 替换为实际AppID
+    # REGIONS = ["泰国", "美国", "日本", "韩国", "法国", "德国"]         # 采集国家地区
+    DATA_QUANTITY = 100                                             # 每国采集条数
     SORT = 4                                                        # 排序: 1=最有帮助 2=最高评价 3=最低评价 4=最新发表
     BATCH_SIZE = 2                                                  # 并发数
     EXPORT_PATH = "./output"                                        # Excel导出目录
@@ -412,10 +497,28 @@ if __name__ == "__main__":
 
     spider = AppStoreSpider(batch_size=BATCH_SIZE, data_quantity=DATA_QUANTITY, sort=SORT)
 
-    reviews = spider.run(app_id=APP_ID, countries=COUNTRIES)
+    # ---- 第1步：获取评分汇总（轻量、快速）----
+    print("\n" + "="*60)
+    print("【阶段一】获取各国评分汇总")
+    print("="*60)
+    rating_summary = spider.get_rating_summary(app_id=APP_ID, REGIONS=REGIONS)
 
+    # ---- 第2步：采集评论明细（耗时）----
+    print("\n" + "="*60)
+    print("【阶段二】采集评论明细")
+    print("="*60)
+    reviews = spider.run(app_id=APP_ID, REGIONS=REGIONS)
+
+    # ---- 第3步：统一导出 ----
+    print("\n" + "="*60)
+    print("【阶段三】导出Excel")
+    print("="*60)
     if reviews:
         app_name = reviews[0].get("app_name", "Unknown")
-        export_to_excel(app_name, reviews, save_path=EXPORT_PATH)
+        export_to_excel(app_name, reviews, summary_list=rating_summary, save_path=EXPORT_PATH)
+    elif rating_summary:
+        # 即使没有评论，只要有评分汇总也导出
+        app_name = rating_summary[0].get("app_name", "Unknown")
+        export_to_excel(app_name, [], summary_list=rating_summary, save_path=EXPORT_PATH)
     else:
-        print("[INFO] 无评论数据，跳过导出")
+        print("[INFO] 无数据，跳过导出")
